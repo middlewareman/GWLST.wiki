@@ -5,6 +5,14 @@ WebLogic Server already exposes its configuration and runtime management interfa
 
 GWLST can be used as a scripting tool to update domain configuration or perform operations tasks instead of or in conjunction with using the WebLogic Console. It can also be used as a class library to develop standalone tools.
 
+##### Example
+(When connected to an admin server, binding `domainRuntimeService` is already bound to a proxy to [DomainRuntimeServiceMBean](http://docs.oracle.com/middleware/1212/wls/WLAPI/weblogic/management/mbeanservers/domainruntime/DomainRuntimeServiceMBean.html).)
+```groovy
+// Connected to admin server, resume any instances in admin mode.
+for (sr in domainRuntimeService.ServerRuntimes) 
+    if (sr.State == "ADMIN") 
+        sr.resume()
+```
 ### How does GWLST compare to WLST?
 #### GWLST connects and authenticates to a running WebLogic server
 WLST offers both an _offline_ mode as well as an _online_ mode. WLST Offline directly manipulates files in a WebLogic domain directory; it therefore remains one of the tools used to create a domain from scratch.
